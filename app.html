@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>MyAI Arena</title><style>
+:root{color-scheme:light dark;--bg:#eef0f4;--panel:#fff;--ink:#161a23;--line:#d5d9e2;--accent:#2f4bd8;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#12151c;--panel:#1b1f29;--ink:#e8eaf0;--line:#303646;--accent:#8c9cff;--on:#10131a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,sans-serif;height:100vh;display:flex;flex-direction:column}
+header,footer{padding:10px 14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}h1{font-size:20px;margin:0 auto 0 0}
+button,input,textarea{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 10px}button{cursor:pointer}
+.go{background:var(--accent);color:var(--on);font-weight:600}
+main{flex:1;min-height:0;display:flex;gap:10px;padding:0 14px;overflow-x:auto}
+section{flex:1 0 270px;min-width:0;display:flex;flex-direction:column;background:var(--panel);border-top:5px solid var(--c);border-radius:6px}
+.off{opacity:.45}.head{display:flex;gap:6px;padding:8px;border-bottom:1px solid var(--line)}.head .nm{margin-right:auto;font-weight:700}
+.log{flex:1;overflow-y:auto;padding:10px;overflow-wrap:anywhere;white-space:pre-wrap}
+.me{margin:8px 0 8px 15%;background:var(--accent);color:var(--on);padding:7px 11px;border-radius:12px}.ai{margin:8px 0 16px}
+textarea{flex:1;min-height:56px}#status{width:100%;margin:0;font-size:13px}
+small{align-self:center;opacity:.7}.log{white-space:normal;line-height:1.65}.me{white-space:pre-wrap;max-height:160px;overflow:auto}
+.ai p{margin:0 0 10px}.ai h3{font-size:16px;margin:16px 0 6px}.ai ul,.ai ol{padding-left:22px;margin:0 0 10px}.ai li{margin:4px 0}
+.ai pre,.ai code{background:var(--bg);border-radius:6px;font-family:ui-monospace,Consolas,monospace;font-size:13px}.ai code{padding:1px 4px}.ai pre{padding:10px;overflow-x:auto}
+.ai table{border-collapse:collapse;display:block;overflow-x:auto;margin-bottom:10px}.ai td{border:1px solid var(--line);padding:4px 8px}
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;width:340px}dialog *{margin:4px 0}select{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px}dialog input,dialog select{width:100%;font:inherit}
+section.hide{display:none}section.wide .log{padding:16px max(16px,calc(50% - 420px))}
+.head{flex-wrap:wrap}
+:root[data-theme="light"]{color-scheme:light;--bg:#eef0f4;--panel:#fff;--ink:#161a23;--line:#d5d9e2;--accent:#2f4bd8;--on:#fff}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#12151c;--panel:#1b1f29;--ink:#e8eaf0;--line:#303646;--accent:#8c9cff;--on:#10131a}
+.ai pre{cursor:copy}
+#more{position:relative}summary{cursor:pointer;list-style:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--panel)}
+#more>div{position:absolute;right:0;top:100%;z-index:9;display:flex;flex-direction:column;gap:4px;width:240px;max-height:70vh;overflow:auto;padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+#lanes.latest .log>div:nth-last-child(n+3){display:none}.me{cursor:pointer}
+#lanes.serif .ai{font-family:Georgia,serif}
+.ai a{color:var(--accent)}
+body.compact{font-size:13px}.compact header,.compact footer{padding:4px 10px}.compact .head{padding:3px}.compact button{padding:2px 7px}
+body.grid main{flex-wrap:wrap;overflow-y:auto}body.grid section{flex:1 0 calc(50% - 10px);height:75%}body.grid section.wide{height:100%}
+body.clamp .me{max-height:2.4em;overflow:hidden}
+.sheet{width:min(700px,90vw);max-height:80vh;white-space:pre-wrap}.sheet form{white-space:normal}
+@media print{header,footer,.head{display:none!important}body{height:auto;display:block}main{display:block}section{margin-bottom:20px}.log{overflow:visible}}
+.sheet textarea,.sheet input{width:100%}.sheet>div>button{display:block;width:100%;text-align:left;margin:3px 0}
+body.focus header>:not(h1):not(#more),body.focus #quick,body.focus #keep,body.focus #files,body.focus #length,body.focus #lang{display:none}
+body.wide2 section{flex-basis:480px}body.contrast{--bg:#000;--panel:#000;--ink:#fff;--line:#fff;--accent:#ff0;--on:#000;color:#fff;background:#000}
+</style></head><body>
+<header><h1>MyAI Arena</h1><button id="open">Open AI tabs</button><button id="refresh">Refresh replies</button><button id="add">Add AI</button><button id="smaller" title="Smaller text">A−</button><button id="bigger" title="Bigger text">A+</button><input id="find" type="search" placeholder="Search chats" aria-label="Search chats"><button id="copyall">Copy all</button><button id="theme">Light / Dark</button><button id="notes">Download notes</button><button id="restore">Restore AIs</button><button id="fresh" title="Clears the columns and starts new chats">New chats</button><button id="compare">Compare answers</button><button id="export">Save chats</button><button id="clear">Clear</button></header>
+<main id="lanes"></main>
+<footer><p id="status" role="status">Sign in to each AI once. Click “Open AI tabs” to start.</p>
+<select id="quick" aria-label="Quick prompts"></select><button id="keep">Save prompt</button><select id="length" aria-label="Answer length"><option value="">Normal answer</option><option value="(Keep the answer short: 5 lines at most.)">Short answer</option><option value="(Explain in detail, with headings and examples.)">Detailed answer</option></select><select id="lang" aria-label="Answer language"><option value="">Any language</option><option value="(Answer in English.)">English</option><option value="(Answer in Hindi.)">Hindi</option><option value="(Answer in Gujarati.)">Gujarati</option></select><input type="file" id="files" multiple aria-label="Attach files">
+<textarea id="prompt" placeholder="Ask all, or start a line with @claude (Ctrl+Enter sends)" aria-label="Your prompt"></textarea><label><input type="checkbox" id="enter"> Enter sends</label><button id="send" class="go">Send</button></footer>
+<dialog id="dlg"><b>Add an AI</b><select id="preset" aria-label="Choose an AI"><option value="">Other (type below)</option><option value="deepseek https://chat.deepseek.com/">DeepSeek</option><option value="perplexity https://www.perplexity.ai/">Perplexity</option><option value="mistral https://chat.mistral.ai/chat">Mistral Le Chat</option><option value="copilot https://copilot.microsoft.com/">Microsoft Copilot</option><option value="qwen https://chat.qwen.ai/">Qwen</option></select><input id="nm" placeholder="Short name" aria-label="Short name"><input id="url" placeholder="https://..." aria-label="Chat page address"><p id="note" role="status"></p><button id="ok" class="go">Add</button> <button id="cancel">Cancel</button></dialog>
+<script src="page.js"></script><script src="app.js"></script><script src="extra.js"></script></body></html>

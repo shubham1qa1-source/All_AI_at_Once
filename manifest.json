@@ -1,0 +1,6 @@
+{"manifest_version":3,"name":"MyAI Arena","version":"0.5.13","description":"Ask several AIs at once using your own logins.",
+"permissions":["scripting","storage","tabs"],
+"host_permissions":["https://chatgpt.com/*","https://claude.ai/*","https://gemini.google.com/*","https://grok.com/*"],
+"optional_host_permissions":["https://*/*"],
+"action":{"default_title":"Open MyAI Arena"},
+"background":{"service_worker":"background.js"}}
